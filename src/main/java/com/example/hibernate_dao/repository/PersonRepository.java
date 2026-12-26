@@ -2,27 +2,17 @@ package com.example.hibernate_dao.repository;
 
 import com.example.hibernate_dao.person.PersonId;
 import com.example.hibernate_dao.person.PersonTable;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
 
-@Repository
-public class PersonRepository {
+public interface PersonRepository extends JpaRepository<PersonTable, PersonId> {
 
-    @PersistenceContext
-    private EntityManager entityManager;
+List<PersonTable> findByCityOfLiving(String cityOfLiving);
 
-    public Collection<PersonTable> getPersonsByCity (String city) {
-        return entityManager.createQuery(
-                "SELECT p FROM PersonTable AS p WHERE p.cityOfLiving = :city",
-                PersonTable.class
-                )
-                .setParameter("city", city)
-                .getResultList();
-    }
+List<PersonTable> findByIdAgeLessThanOrderByIdAgeAsc(int age);
 
-
+Optional<PersonTable> findByIdNameAndIdSurname(String name, String surname);
 
 }
